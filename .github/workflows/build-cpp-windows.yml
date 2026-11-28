@@ -1,10 +1,10 @@
 name: Build and Release C++ Windows
 
 on:
-  # Fires automatically when the Release workflow publishes a new release.
+  # Fires when a release is published manually on GitHub.
   release:
     types: [published]
-  # Still runnable by hand against an existing tag.
+  # Run by hand with a tag; the release is created if it does not exist.
   workflow_dispatch:
     inputs:
       tag:
@@ -191,6 +191,23 @@ jobs:
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
+
+      - name: Create release if it does not exist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          # The matrix jobs run in parallel, so re-check if create loses a race.
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:TAG --title "Joshua $env:TAG" --generate-notes --target $env:GITHUB_SHA
+            if ($LASTEXITCODE -ne 0) {
+              gh release view $env:TAG *> $null
+              if ($LASTEXITCODE -ne 0) { exit 1 }
+            }
+          }
+          exit 0
+        shell: powershell
 
       - name: Upload installer to release
         env:
