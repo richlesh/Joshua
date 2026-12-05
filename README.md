@@ -75,7 +75,7 @@ A WarGames-inspired AI terminal game application.
 - About dialog
 - License key validation (HMAC-SHA256 based)
 - Window size persistence
-- Settings saved to `~/.joshua-settings.json`
+- Settings saved to `~/.config/glowingcat/joshua-settings.json`
 - macOS, Windows, and Linux builds via GitHub Actions
 - Code signing and notarization for macOS
 - Azure Artifact Signing for Windows

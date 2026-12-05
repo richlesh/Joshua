@@ -5,13 +5,31 @@
 
 #include <QDir>
 #include <QFile>
+#include <QFileDevice>
 #include <QJsonDocument>
 #include <QJsonObject>
 
 Settings::Settings() {}
 
+// Settings live in ~/.config/glowingcat/joshua-settings.json. The directory is
+// owner-only (700) and the file owner-only (600). The legacy
+// ~/.joshua-settings.json is moved there the first time the path is resolved.
 QString Settings::settingsFilePath() const {
-  return QDir::homePath() + "/.joshua-settings.json";
+  const QString home = QDir::homePath();
+  const QString dir = home + "/.config/glowingcat";
+  QDir().mkpath(dir);
+  QFile::setPermissions(dir, QFileDevice::ReadOwner | QFileDevice::WriteOwner |
+                                 QFileDevice::ExeOwner);
+
+  const QString path = dir + "/joshua-settings.json";
+  const QString legacy = home + "/.joshua-settings.json";
+  if (!QFile::exists(path) && QFile::exists(legacy)) {
+    if (QFile::rename(legacy, path) ||
+        (QFile::copy(legacy, path) && QFile::remove(legacy))) {
+      QFile::setPermissions(path, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    }
+  }
+  return path;
 }
 
 void Settings::load() {
@@ -58,6 +76,7 @@ void Settings::save() {
 
   QFile file(settingsFilePath());
   if (!file.open(QIODevice::WriteOnly)) return;
+  file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
   file.write(QJsonDocument(obj).toJson());
 }
 
