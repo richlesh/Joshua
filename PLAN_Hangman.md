@@ -18,19 +18,20 @@ Add a Hangman-style game, following the existing game architecture and tone (Jos
 - Tests: add optional CTest target (option JOSHUA_BUILD_TESTS) linking Qt6::Core + HangmanLogic, plain asserts. Repo has none, so this is small and additive; default OFF so CI is unchanged.
 
 ## Tasks
-- [ ] Worktree + this plan committed
-- [ ] HangmanLogic + tests (CTest)
-- [ ] HangmanWindow (gallows, input, win/lose)
-- [ ] MainWindow menu/prompts, CMake registration
-- [ ] README + UserGuide docs
-- [ ] Version bump to 1.9.0 (own commit)
-- [ ] CMake build + run tests; copy final plan back
+- [x] Worktree + this plan committed
+- [x] HangmanLogic + tests (CTest)
+- [x] HangmanWindow (gallows, input, win/lose)
+- [x] MainWindow menu/prompts, CMake registration
+- [x] README + UserGuide docs
+- [x] Version bump to 1.9.0 (own commit)
+- [x] CMake build + run tests; copy final plan back
 
 ## Verification
 cmake configure/build in the worktree build dir; ctest with -DJOSHUA_BUILD_TESTS=ON. GUI not launched (untested visually).
 
 ## Risks
-- Word list quality/size is hand-curated; offscreen rendering smoke test only if feasible.
+- Word list hand-curated. Offscreen render smoke test done (lost state only); no interactive GUI run.
+- src/License.cpp is gitignored (CI injects the salt); copied into the worktree only to build.
 - UserGuide version line (1.8.3) was already inconsistent; will set to 1.9.0.
 
 ## Restart notes
