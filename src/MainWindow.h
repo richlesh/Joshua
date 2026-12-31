@@ -50,7 +50,7 @@ private:
     ChessGoFirstPrompt, ChessDifficultyPrompt, ChessAutoPlayPrompt, ChessSuggestPrompt, ChessAutoPlayLevel,
     ReversiGoFirstPrompt, ReversiDifficultyPrompt, ReversiAutoPlayPrompt, ReversiSuggestPrompt, ReversiAutoPlayLevel,
     GoGoFirstPrompt, GoBoardSizePrompt, GoDifficultyPrompt, GoAutoPlayPrompt, GoSuggestPrompt, GoAutoPlayLevel,
-    PokerOpponentsPrompt };
+    PokerOpponentsPrompt, HangmanCategoryPrompt, HangmanDifficultyPrompt };
 
   Ui::MainWindow *ui;
   Settings &m_settings;
@@ -73,6 +73,7 @@ private:
   bool m_goSuggest = false;
   int m_goVisits = 100;
   int m_goBoardSize = 19;
+  int m_hangmanCategory = 0;
 };
 
 #endif // MAINWINDOW_H

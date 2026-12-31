@@ -10,6 +10,8 @@
 #include "ChessWindow.h"
 #include "GoWindow.h"
 #include "ReversiWindow.h"
+#include "HangmanWindow.h"
+#include "HangmanLogic.h"
 #include "BlackjackWindow.h"
 #include "PokerWindow.h"
 #include "ThermonuclearWarWindow.h"
@@ -167,7 +169,7 @@ void MainWindow::handleInput(const QString &line) {
       QTimer::singleShot(5000, qApp, &QApplication::quit);
     } else if (yesWords.contains(input)) {
       m_terminal->printText("\nGame List:\n");
-      m_terminal->printText("1. Tic-Tac-Toe\n2. Checkers\n3. Four Across\n4. Chess\n5. Reversi\n6. Go\n7. Blackjack\n8. Poker\n9. Global Thermonuclear War\n0. Quit\n\n");
+      m_terminal->printText("1. Tic-Tac-Toe\n2. Checkers\n3. Four Across\n4. Chess\n5. Reversi\n6. Go\n7. Blackjack\n8. Poker\n9. Global Thermonuclear War\n10. Hangman\n0. Quit\n\n");
       m_terminal->showPrompt("Which game would you like to play? ");
       speak("Which game would you like to play?");
       m_state = GameMenu;
@@ -226,9 +228,13 @@ void MainWindow::handleInput(const QString &line) {
       m_terminal->printText("\n");
       m_terminal->showPrompt("Which game would you like to play? ");
       m_state = GameMenu;
+    } else if (ok && choice == 10) {
+      m_terminal->printText("Category (" + Hangman::categoryNames().join(", ") + ")? ");
+      speak("Category?");
+      m_state = HangmanCategoryPrompt;
     } else {
       m_terminal->printText("\nGame List:\n");
-      m_terminal->printText("1. Tic-Tac-Toe\n2. Checkers\n3. Four Across\n4. Chess\n5. Reversi\n6. Go\n7. Blackjack\n8. Poker\n9. Global Thermonuclear War\n0. Quit\n\n");
+      m_terminal->printText("1. Tic-Tac-Toe\n2. Checkers\n3. Four Across\n4. Chess\n5. Reversi\n6. Go\n7. Blackjack\n8. Poker\n9. Global Thermonuclear War\n10. Hangman\n0. Quit\n\n");
       m_terminal->showPrompt("Which game would you like to play? ");
     }
     break;
@@ -650,6 +656,34 @@ void MainWindow::handleInput(const QString &line) {
       m_state = GameMenu;
     } else {
       m_terminal->printText("Play level for your player (1-9)? ");
+    }
+    break;
+  }
+
+  case HangmanCategoryPrompt: {
+    int cat = Hangman::parseCategory(input);
+    if (cat >= 0) {
+      m_hangmanCategory = cat;
+      m_terminal->printText("Difficulty (Easy, Medium, Hard)? ");
+      speak("Difficulty?");
+      m_state = HangmanDifficultyPrompt;
+    } else {
+      m_terminal->printText("Category (" + Hangman::categoryNames().join(", ") + ")? ");
+    }
+    break;
+  }
+
+  case HangmanDifficultyPrompt: {
+    int diff = Hangman::parseDifficulty(input);
+    if (diff >= 0) {
+      auto *game = new HangmanWindow(m_hangmanCategory, static_cast<Hangman::Difficulty>(diff), nullptr);
+      game->setAttribute(Qt::WA_DeleteOnClose);
+      game->show();
+      m_terminal->printText("\n");
+      m_terminal->showPrompt("Which game would you like to play? ");
+      m_state = GameMenu;
+    } else {
+      m_terminal->printText("Difficulty (Easy, Medium, Hard)? ");
     }
     break;
   }

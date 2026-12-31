@@ -20,7 +20,7 @@ int main() {
     for (Difficulty d : {Easy, Medium, Hard}) {
       const QStringList w = wordsFor(c, d);
       CHECK(w.size() >= 3);
-      CHECK(w.toSet().size() == w.size());
+      CHECK(QSet<QString>(w.begin(), w.end()).size() == w.size());
       for (const QString &s : w) {
         CHECK(difficultyOf(s) == d);
         for (QChar ch : s) CHECK(ch >= 'A' && ch <= 'Z');

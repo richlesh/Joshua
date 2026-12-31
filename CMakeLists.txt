@@ -33,6 +33,8 @@ set(SOURCES
   src/BlackjackWindow.cpp
   src/PokerWindow.cpp
   src/ThermonuclearWarWindow.cpp
+  src/HangmanWindow.cpp
+  src/HangmanLogic.cpp
   src/BouncingProgressBar.cpp
   src/SettingsDialog.cpp
   src/LicenseDialog.cpp
@@ -57,6 +59,8 @@ set(HEADERS
   src/BlackjackWindow.h
   src/PokerWindow.h
   src/ThermonuclearWarWindow.h
+  src/HangmanWindow.h
+  src/HangmanLogic.h
   src/BouncingProgressBar.h
   src/SettingsDialog.h
   src/LicenseDialog.h
@@ -96,6 +100,16 @@ else()
   set_source_files_properties(src/chinook_db.cpp PROPERTIES COMPILE_FLAGS "-Wno-everything")
 endif()
 target_link_libraries(Joshua PRIVATE Qt6::Widgets Qt6::Core Qt6::Gui)
+
+# Optional unit tests (pure game logic, no GUI): cmake -DJOSHUA_BUILD_TESTS=ON
+option(JOSHUA_BUILD_TESTS "Build unit tests" OFF)
+if(JOSHUA_BUILD_TESTS)
+  enable_testing()
+  add_executable(hangman_test tests/hangman_test.cpp src/HangmanLogic.cpp)
+  target_include_directories(hangman_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+  target_link_libraries(hangman_test PRIVATE Qt6::Core)
+  add_test(NAME hangman_test COMMAND hangman_test)
+endif()
 
 set_target_properties(Joshua PROPERTIES
   MACOSX_BUNDLE TRUE
