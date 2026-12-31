@@ -6,9 +6,9 @@
 
 # Joshua User Guide
 
-**Version 1.8.3**
+**Version 1.9.0**
 
-Joshua is a WarGames-inspired game collection for Linux, macOS, and Windows. You "log on" to a green-on-black WOPR terminal, answer a few questions, and play against the computer in Tic-Tac-Toe, Checkers, Four Across, Chess, Reversi, Go, Blackjack, Texas Hold'em Poker, and Global Thermonuclear War. Chess is powered by the bundled Stockfish engine and Go by the bundled KataGo engine. Every game prompt can be spoken aloud.
+Joshua is a WarGames-inspired game collection for Linux, macOS, and Windows. You "log on" to a green-on-black WOPR terminal, answer a few questions, and play against the computer in Tic-Tac-Toe, Checkers, Four Across, Chess, Reversi, Go, Blackjack, Texas Hold'em Poker, Global Thermonuclear War, and Hangman. Chess is powered by the bundled Stockfish engine and Go by the bundled KataGo engine. Every game prompt can be spoken aloud.
 
 ---
 
@@ -32,6 +32,7 @@ Joshua is a WarGames-inspired game collection for Linux, macOS, and Windows. You
   - [Blackjack](#blackjack)
   - [Texas Hold'em Poker](#texas-holdem-poker)
   - [Global Thermonuclear War](#global-thermonuclear-war)
+  - [Hangman](#hangman)
   - [Text-to-Speech](#text-to-speech)
   - [Splash Screen and About Dialog](#splash-screen-and-about-dialog)
 - [File Locations](#file-locations)
@@ -66,6 +67,7 @@ LOGON:
 | 7 | Blackjack |
 | 8 | Poker |
 | 9 | Global Thermonuclear War |
+| 10 | Hangman |
 | 0 | Quit |
 
 5. Some games ask a few set-up questions first (who goes first, difficulty, and so on). The game then opens in **its own window**. The terminal stays open behind it and shows the game prompt again, so you can start another game while the first is still running. Close a game by closing its window.
@@ -351,6 +353,16 @@ Choose **9**. There are no set-up questions. A 1,200 × 600 window opens showing
 ![Missiles in flight – suggested file: assets/thermonuclear_strike.png](assets/thermonuclear_strike.png)
 
 *Screenshot setup: select a third target and capture during FIRST STRIKE IN PROGRESS or COUNTER-STRIKE DETECTED.*
+
+### Hangman
+
+Choose **10**. Prompts: category (**Random**, **Computing**, **Animals**, **Countries**, **Science**, **WarGames**; a name, a unique prefix, or its number works) and difficulty (**Easy**, **Medium**, **Hard**).
+
+- Joshua picks a hidden word from the built-in list and shows it as blanks beneath a gallows.
+- **Type** a letter or **click** it in the A-Z grid. A correct letter fills in every matching blank. A wrong letter turns red and adds a part to the figure: head, body, two arms, two legs.
+- **Six wrong guesses** and the figure is complete: **I WIN!** flashes and the word is revealed. Fill in every letter first and **YOU WIN!** flashes. Repeating a letter costs nothing.
+- **Difficulty** sets the word length: Easy = up to 6 letters, Medium = 7 to 9, Hard = 10 or more.
+- After a game, click or press **Enter** for a new word with the same settings.
 
 ### Text-to-Speech
 

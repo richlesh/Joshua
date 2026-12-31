@@ -1,6 +1,6 @@
 ![app_icon_256](resources/icons/app_icon_256.png)
 
-# Joshua v1.8.0
+# Joshua v1.9.0
 
 A WarGames-inspired AI terminal game application.
 
@@ -46,6 +46,10 @@ A WarGames-inspired AI terminal game application.
   - Computer-vs-computer spectator mode with configurable levels
   - Automatic capture detection
   - Pass and territory scoring
+- Hangman with a built-in word list
+  - Six categories (Computing, Animals, Countries, Science, WarGames, or Random)
+  - Difficulty by word length (Easy, Medium, Hard)
+  - Drawn gallows, type or click letters, six misses and you lose
 - Blackjack with 6-deck shoe
   - Hit, Stand, Double Down
   - Adjustable bet ($25–$500 in $25 increments)
@@ -135,6 +139,8 @@ Joshua/
 │   ├── GoWindow.cpp/h        # Go game with KataGo AI
 │   ├── BlackjackWindow.cpp/h # Blackjack card game
 │   ├── PokerWindow.cpp/h    # Texas Hold'em poker
+│   ├── HangmanWindow.cpp/h  # Hangman game window
+│   ├── HangmanLogic.cpp/h   # Hangman word list and rules (unit tested)
 │   ├── Settings.cpp/h       # Settings persistence
 │   ├── SettingsDialog.cpp/h  # Settings UI
 │   ├── LicenseDialog.cpp/h   # License key entry
@@ -144,6 +150,7 @@ Joshua/
 │   ├── AboutDialog.cpp/h     # About dialog
 │   ├── BouncingProgressBar.cpp/h # Progress bar widget
 │   └── Utilities.cpp/h       # Helper functions
+├── tests/                    # Unit tests (cmake -DJOSHUA_BUILD_TESTS=ON, run ctest)
 ├── ui/                       # Qt Designer UI files
 ├── resources/
 │   ├── icons/               # App icons (png, icns, ico)
@@ -159,6 +166,9 @@ Joshua/
 ---
 
 ## Games
+
+### Hangman
+Menu option 10. Pick a category (Random, Computing, Animals, Countries, Science, WarGames) and a difficulty (Easy: up to 6 letters, Medium: 7-9, Hard: 10+). Guess letters by typing or clicking; six wrong guesses complete the gallows and Joshua wins. Press Enter or click to play again.
 
 ### Tic-Tac-Toe
 Classic 3×3 grid. The AI uses full minimax search and is unbeatable.
