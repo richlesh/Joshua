@@ -8,7 +8,7 @@
 
 **Version 1.9.0**
 
-Joshua is a WarGames-inspired game collection for Linux, macOS, and Windows. You "log on" to a green-on-black WOPR terminal, answer a few questions, and play against the computer in Tic-Tac-Toe, Checkers, Four Across, Chess, Reversi, Go, Blackjack, Texas Hold'em Poker, Global Thermonuclear War, and Hangman. Chess is powered by the bundled Stockfish engine and Go by the bundled KataGo engine. Every game prompt can be spoken aloud.
+Joshua is a WarGames-inspired game collection for Linux, macOS, and Windows. You "log on" to a green-on-black WOPR terminal, answer a few questions, and play against the computer in Tic-Tac-Toe, Checkers, Four Across, Hangman, Chess, Reversi, Go, Blackjack, Texas Hold'em Poker, and Global Thermonuclear War. Chess is powered by the bundled Stockfish engine and Go by the bundled KataGo engine. Every game prompt can be spoken aloud.
 
 ---
 
@@ -26,13 +26,13 @@ Joshua is a WarGames-inspired game collection for Linux, macOS, and Windows. You
   - [Tic-Tac-Toe](#tic-tac-toe)
   - [Checkers](#checkers)
   - [Four Across](#four-across)
+  - [Hangman](#hangman)
   - [Chess](#chess)
   - [Reversi](#reversi)
   - [Go](#go)
   - [Blackjack](#blackjack)
   - [Texas Hold'em Poker](#texas-holdem-poker)
   - [Global Thermonuclear War](#global-thermonuclear-war)
-  - [Hangman](#hangman)
   - [Text-to-Speech](#text-to-speech)
   - [Splash Screen and About Dialog](#splash-screen-and-about-dialog)
 - [File Locations](#file-locations)
@@ -238,6 +238,16 @@ Choose **3**. Prompts: go first, difficulty (**Easy**, **Medium**, **Hard**), co
 
 *Screenshot setup: start Four Across (go first, Medium, suggestions on). Play about six moves so several pieces are on the board and the green suggested column and your hovering piece are both visible.*
 
+### Hangman
+
+Choose **4**. Prompts: category (**Random**, **Computing**, **Animals**, **Countries**, **Science**, **WarGames**; a name, a unique prefix, or its number works) and difficulty (**Easy**, **Medium**, **Hard**).
+
+- Joshua picks a hidden word from the built-in list and shows it as blanks beneath a gallows.
+- **Type** a letter or **click** it in the A-Z grid. A correct letter fills in every matching blank. A wrong letter turns red and adds a part to the figure: head, body, two arms, two legs.
+- **Six wrong guesses** and the figure is complete: **I WIN!** flashes and the word is revealed. Fill in every letter first and **YOU WIN!** flashes. Repeating a letter costs nothing.
+- **Difficulty** sets the word length: Easy = up to 6 letters, Medium = 7 to 9, Hard = 10 or more.
+- After a game, click or press **Enter** for a new word with the same settings.
+
 ### Chess
 
 Choose **4**. Prompts: go first, difficulty (**Really Easy**, **Easy**, **Medium**, **Hard**, **Expert**), computer plays for you, then suggestions or play level.
@@ -353,16 +363,6 @@ Choose **9**. There are no set-up questions. A 1,200 × 600 window opens showing
 ![Missiles in flight – suggested file: assets/thermonuclear_strike.png](assets/thermonuclear_strike.png)
 
 *Screenshot setup: select a third target and capture during FIRST STRIKE IN PROGRESS or COUNTER-STRIKE DETECTED.*
-
-### Hangman
-
-Choose **10**. Prompts: category (**Random**, **Computing**, **Animals**, **Countries**, **Science**, **WarGames**; a name, a unique prefix, or its number works) and difficulty (**Easy**, **Medium**, **Hard**).
-
-- Joshua picks a hidden word from the built-in list and shows it as blanks beneath a gallows.
-- **Type** a letter or **click** it in the A-Z grid. A correct letter fills in every matching blank. A wrong letter turns red and adds a part to the figure: head, body, two arms, two legs.
-- **Six wrong guesses** and the figure is complete: **I WIN!** flashes and the word is revealed. Fill in every letter first and **YOU WIN!** flashes. Repeating a letter costs nothing.
-- **Difficulty** sets the word length: Easy = up to 6 letters, Medium = 7 to 9, Hard = 10 or more.
-- After a game, click or press **Enter** for a new word with the same settings.
 
 ### Text-to-Speech
 

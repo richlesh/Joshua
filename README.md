@@ -24,6 +24,10 @@ A WarGames-inspired AI terminal game application.
   - Hover-to-select column with animated piece drop
   - Computer suggestions highlighting best column
   - Computer-vs-computer spectator mode with configurable levels
+- Hangman with a built-in word list
+  - Six categories (Computing, Animals, Countries, Science, WarGames, or Random)
+  - Difficulty by word length (Easy, Medium, Hard)
+  - Drawn gallows, type or click letters, six misses and you lose
 - Reversi with minimax + alpha-beta pruning AI
   - Adjustable difficulty (Really Easy, Easy, Medium, Hard, Expert)
   - Click-to-place with legal move indicators
@@ -46,10 +50,6 @@ A WarGames-inspired AI terminal game application.
   - Computer-vs-computer spectator mode with configurable levels
   - Automatic capture detection
   - Pass and territory scoring
-- Hangman with a built-in word list
-  - Six categories (Computing, Animals, Countries, Science, WarGames, or Random)
-  - Difficulty by word length (Easy, Medium, Hard)
-  - Drawn gallows, type or click letters, six misses and you lose
 - Blackjack with 6-deck shoe
   - Hit, Stand, Double Down
   - Adjustable bet ($25–$500 in $25 increments)
@@ -167,9 +167,6 @@ Joshua/
 
 ## Games
 
-### Hangman
-Menu option 4. Pick a category (Random, Computing, Animals, Countries, Science, WarGames) and a difficulty (Easy: up to 6 letters, Medium: 7-9, Hard: 10+). Guess letters by typing or clicking; six wrong guesses complete the gallows and Joshua wins. Press Enter or click to play again.
-
 ### Tic-Tac-Toe
 Classic 3×3 grid. The AI uses full minimax search and is unbeatable.
 
@@ -188,6 +185,9 @@ Classic 7×6 vertical drop game with:
 - Hover-to-select column with animated piece drop
 - Optional move suggestions (depth 9 analysis)
 - Computer-vs-computer mode with independent difficulty per side
+
+### Hangman
+Menu option 4. Pick a category (Random, Computing, Animals, Countries, Science, WarGames) and a difficulty (Easy: up to 6 letters, Medium: 7-9, Hard: 10+). Guess letters by typing or clicking; six wrong guesses complete the gallows and Joshua wins. Press Enter or click to play again.
 
 ### Chess
 Standard chess powered by the bundled [Stockfish](https://stockfishchess.org) engine (GPL 3.0) with:
