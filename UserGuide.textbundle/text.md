@@ -61,13 +61,13 @@ LOGON:
 | 1 | Tic-Tac-Toe |
 | 2 | Checkers |
 | 3 | Four Across |
-| 4 | Chess |
-| 5 | Reversi |
-| 6 | Go |
-| 7 | Blackjack |
-| 8 | Poker |
-| 9 | Global Thermonuclear War |
-| 10 | Hangman |
+| 4 | Hangman |
+| 5 | Chess |
+| 6 | Reversi |
+| 7 | Go |
+| 8 | Blackjack |
+| 9 | Poker |
+| 10 | Global Thermonuclear War |
 | 0 | Quit |
 
 5. Some games ask a few set-up questions first (who goes first, difficulty, and so on). The game then opens in **its own window**. The terminal stays open behind it and shows the game prompt again, so you can start another game while the first is still running. Close a game by closing its window.

@@ -169,7 +169,7 @@ void MainWindow::handleInput(const QString &line) {
       QTimer::singleShot(5000, qApp, &QApplication::quit);
     } else if (yesWords.contains(input)) {
       m_terminal->printText("\nGame List:\n");
-      m_terminal->printText("1. Tic-Tac-Toe\n2. Checkers\n3. Four Across\n4. Chess\n5. Reversi\n6. Go\n7. Blackjack\n8. Poker\n9. Global Thermonuclear War\n10. Hangman\n0. Quit\n\n");
+      m_terminal->printText("1. Tic-Tac-Toe\n2. Checkers\n3. Four Across\n4. Hangman\n5. Chess\n6. Reversi\n7. Go\n8. Blackjack\n9. Poker\n10. Global Thermonuclear War\n0. Quit\n\n");
       m_terminal->showPrompt("Which game would you like to play? ");
       speak("Which game would you like to play?");
       m_state = GameMenu;
@@ -198,43 +198,43 @@ void MainWindow::handleInput(const QString &line) {
       m_terminal->printText("Do you want to go first? ");
       speak("Do you want to go first?");
       m_state = C4GoFirstPrompt;
-    } else if (ok && choice == 4) {
-      m_terminal->printText("Do you want to go first? ");
-      speak("Do you want to go first?");
-      m_state = ChessGoFirstPrompt;
     } else if (ok && choice == 5) {
       m_terminal->printText("Do you want to go first? ");
       speak("Do you want to go first?");
-      m_state = ReversiGoFirstPrompt;
+      m_state = ChessGoFirstPrompt;
     } else if (ok && choice == 6) {
       m_terminal->printText("Do you want to go first? ");
       speak("Do you want to go first?");
-      m_state = GoGoFirstPrompt;
+      m_state = ReversiGoFirstPrompt;
     } else if (ok && choice == 7) {
+      m_terminal->printText("Do you want to go first? ");
+      speak("Do you want to go first?");
+      m_state = GoGoFirstPrompt;
+    } else if (ok && choice == 8) {
       auto *game = new BlackjackWindow(nullptr);
       game->setAttribute(Qt::WA_DeleteOnClose);
       game->show();
       m_terminal->printText("\n");
       m_terminal->showPrompt("Which game would you like to play? ");
       m_state = GameMenu;
-    } else if (ok && choice == 8) {
+    } else if (ok && choice == 9) {
       m_terminal->printText("How many opponents (3-5)? ");
       speak("How many opponents?");
       m_state = PokerOpponentsPrompt;
-    } else if (ok && choice == 9) {
+    } else if (ok && choice == 10) {
       auto *game = new ThermonuclearWarWindow(nullptr);
       game->setAttribute(Qt::WA_DeleteOnClose);
       game->show();
       m_terminal->printText("\n");
       m_terminal->showPrompt("Which game would you like to play? ");
       m_state = GameMenu;
-    } else if (ok && choice == 10) {
+    } else if (ok && choice == 4) {
       m_terminal->printText("Category (" + Hangman::categoryNames().join(", ") + ")? ");
       speak("Category?");
       m_state = HangmanCategoryPrompt;
     } else {
       m_terminal->printText("\nGame List:\n");
-      m_terminal->printText("1. Tic-Tac-Toe\n2. Checkers\n3. Four Across\n4. Chess\n5. Reversi\n6. Go\n7. Blackjack\n8. Poker\n9. Global Thermonuclear War\n10. Hangman\n0. Quit\n\n");
+      m_terminal->printText("1. Tic-Tac-Toe\n2. Checkers\n3. Four Across\n4. Hangman\n5. Chess\n6. Reversi\n7. Go\n8. Blackjack\n9. Poker\n10. Global Thermonuclear War\n0. Quit\n\n");
       m_terminal->showPrompt("Which game would you like to play? ");
     }
     break;

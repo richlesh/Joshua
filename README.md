@@ -168,7 +168,7 @@ Joshua/
 ## Games
 
 ### Hangman
-Menu option 10. Pick a category (Random, Computing, Animals, Countries, Science, WarGames) and a difficulty (Easy: up to 6 letters, Medium: 7-9, Hard: 10+). Guess letters by typing or clicking; six wrong guesses complete the gallows and Joshua wins. Press Enter or click to play again.
+Menu option 4. Pick a category (Random, Computing, Animals, Countries, Science, WarGames) and a difficulty (Easy: up to 6 letters, Medium: 7-9, Hard: 10+). Guess letters by typing or clicking; six wrong guesses complete the gallows and Joshua wins. Press Enter or click to play again.
 
 ### Tic-Tac-Toe
 Classic 3×3 grid. The AI uses full minimax search and is unbeatable.
